@@ -1,10 +1,10 @@
 {
-	"name": "ccm-plsql-oracle",
-	"displayName": "PL/SQL Language Pack",
+	"name": "better-plsql",
+	"displayName": "Better PL/SQL",
 	"description": "Syntax highlighting and snippets for Oracle PL/SQL in VS Code, Cursor, and other VS Code-compatible editors",
-	"version": "1.2.5",
+	"version": "2.0.0",
 	"author": "Danil Reznichenko [@danilrez]",
-	"publisher": "CrappyCodeMaker",
+	"publisher": "danilrez",
 	"license": "MIT",
 	"icon": "images/icon.png",
 	"galleryBanner": {
@@ -13,10 +13,10 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/danilrez/ccm-oracle-plsql"
+		"url": "https://github.com/danilrez/better-plsql"
 	},
 	"bugs": {
-		"url": "https://github.com/danilrez/ccm-oracle-plsql/issues"
+		"url": "https://github.com/danilrez/better-plsql/issues"
 	},
 	"engines": {
 		"vscode": "^1.85.0"
@@ -25,43 +25,48 @@
 		"Programming Languages"
 	],
 	"keywords": [
-		"plsql",
-		"pl/sql",
-		"oracle plsql",
-		"plsql oracle",
-		"pl/sql oracle",
-		"oracle pl/sql",
-		"oracle database",
-		"oracle sql",
-		"oracle developer",
-		"oracle apex",
-		"oracle cloud",
-		"oci",
-		"sqlplus",
-		"stored procedure",
-		"syntax highlighting",
-		"plsql snippets",
+		"better-plsql",
+		"better plsql",
 		"crappycodemaker",
 		"danilrez",
-		"reznida",
+		"plsql",
+		"pl/sql",
+		"pl sql",
+		"oracle",
+		"oracle plsql",
+		"oracle pl/sql",
+		"oracle sql",
+		"oracle database",
+		"oracle apex",
+		"sql",
+		"sqlplus",
+		"sqlcl",
+		"stored procedure",
+		"package",
+		"procedure",
+		"function",
+		"trigger",
+		"syntax highlighting",
+		"snippets",
+		"plsql snippets",
 		"vscode",
 		"cursor",
-		"editor",
-		"extension"
+		"windsurf",
+		"vscodium",
+		"openvsx"
 	],
 	"contributes": {
 		"languages": [
-			{
-				"id": "plsql-ccm",
-				"aliases": [
-					"PL/SQL",
-					"PL/SQL (Oracle)",
-					"PLSQL",
-					"ORACLE",
-					"oracle",
-					"plsql",
-					"pl/sql"
-				],
+				{
+					"id": "better-plsql",
+					"aliases": [
+						"PL/SQL",
+						"PLSQL",
+						"Oracle PL/SQL",
+						"Oracle",
+						"Oracle SQL",
+						"PL SQL"
+					],
 				"extensions": [
 					".sql",
 					".ddl",
@@ -95,18 +100,18 @@
 		],
 		"grammars": [
 			{
-				"language": "plsql-ccm",
+				"language": "better-plsql",
 				"scopeName": "source.plsql.oracle",
 				"path": "./syntaxes/plsql.tmLanguage"
 			}
 		],
 		"snippets": [
 			{
-				"language": "plsql-ccm",
+				"language": "better-plsql",
 				"path": "./snippets/plsql.snippets.json"
 			},
 			{
-				"language": "plsql-ccm",
+				"language": "better-plsql",
 				"path": "./snippets/pldoc.json"
 			}
 		]
