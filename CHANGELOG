@@ -1,3 +1,7 @@
+### 2.0.1
+
+- Added a temporary migration note to the README for users coming from `crappycodemaker.ccm-plsql-oracle`.
+
 ### 2.0.0
 
 - This extension has been migrated from `crappycodemaker.ccm-plsql-oracle` to `danilrez.better-plsql`. Version 1.2.7 was the final release under the old ID. Future versions will only be published under the new `danilrez.better-plsql` identifier.

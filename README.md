@@ -30,6 +30,10 @@ Brings fast, lightweight, and accurate PL/SQL syntax highlighting and snippets t
         }
     ```
 
+## 🔁 Migration note (temporary)
+
+If you previously installed this extension as **`crappycodemaker.ccm-plsql-oracle`**, uninstall/disable the old extension and install **`danilrez.better-plsql`** instead.
+
 ## 💬 Feedback
 
 Got questions or ideas? Feel free to [open an issue](https://github.com/danilrez/better-plsql/issues).

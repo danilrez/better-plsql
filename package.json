@@ -2,7 +2,7 @@
 	"name": "better-plsql",
 	"displayName": "Better PL/SQL",
 	"description": "Syntax highlighting and snippets for Oracle PL/SQL in VS Code, Cursor, and other VS Code-compatible editors",
-	"version": "2.0.0",
+	"version": "2.0.1",
 	"author": "Danil Reznichenko [@danilrez]",
 	"publisher": "danilrez",
 	"license": "MIT",
