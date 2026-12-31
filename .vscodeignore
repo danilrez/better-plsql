@@ -1,12 +1,13 @@
 # Exclude everything by default
 **
 
-# Re-include only the "build" folder and the following files:
+# Include only the extension assets and documentation.
 !images/icon.png
 !images/database_oracle.svg
 !syntaxes/
-!snippets/
-!CHANGELOG
+!snippets/plsql.snippets.json
+!snippets/pldoc.json
+!CHANGELOG.md
 !LICENSE
 !package.json
 !README.md

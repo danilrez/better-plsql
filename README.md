@@ -30,6 +30,24 @@ Brings fast, lightweight, and accurate PL/SQL syntax highlighting and snippets t
         }
     ```
 
+## Snippets
+
+In a PL/SQL file, type a prefix and select the snippet from the suggestions. Press Tab to move through the editable fields.
+
+| Task | Prefixes |
+| --- | --- |
+| Package, procedure, or function | `pkg`, `pkgb`, `prs`, `pr`, `fns`, `fn` |
+| Bulk operations and dynamic SQL | `bulk`, `forall`, `eximm` |
+| Pipelined functions and object types | `pipelined`, `piperow`, `typebody` |
+| Rights and compiler directives | `authid`, `udf` |
+| Transactions | `savepoint`, `rollbackto` |
+| Merge and query-local functions | `merge`, `withfn` |
+| JSON expressions | `jtable`, `jobject`, `jarrayagg` |
+| Exception handlers | `exn`, `ext`, `exo` |
+| PL/Doc with the current date | `__doc` |
+
+The exception snippets re-raise the original error by default. Replace the selected `raise` statement to handle the error locally.
+
 ## 🔁 Migration note (temporary)
 
 If you previously installed this extension as **`crappycodemaker.ccm-plsql-oracle`**, uninstall/disable the old extension and install **`danilrez.better-plsql`** instead.

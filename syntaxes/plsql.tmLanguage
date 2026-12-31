@@ -14,12 +14,6 @@
         <string>pls</string>
         <string>plb</string>
     </array>
-	  <!-- if u don't have "Bracket Pair Colorizer 2" -->
-	  <key>foldingStartMarker</key>
-    <string>(?i)\S*(begin|if|loop|case)\b</string>
-    <key>foldingStopMarker</key>
-    <string>(?i)\S*end(\s+if|\s+case|\s+loop)?\W\b</string>
-	  <!-- end -->
     <key>keyEquivalent</key>
     <string>^~S</string>
     <key>name</key>
@@ -29,7 +23,7 @@
         <!-- DATA TYPES -->
         <dict>
             <key>match</key>
-            <string>(?i)\b(VARRAY|DUAL|REAL|STRING|JSON|SYS_REFCURSOR|MSLABEL|INT|DEC|CHARACTER|BYTE|SYSDATE|TIMESTAMP(\s+WITH(\s+LOCAL)?\s+TIME\s+ZONE)?|INTERVAL\s*DAY(\(\D*\))?\s*TO\s*MONTH|INTERVAL\s*YEAR(\(\D*\))?\s*TO\s*SECOND(\(\D*\))?|CHAR|VARCHAR|VARCHAR2|NCHAR|NVARCHAR2|BOOLEAN|DATE|XMLTYPE|BLOB|CLOB|NCLOB|BFILE|LONG|LONG\s+RAW|RAW|NUMBER|INTEGER|DECIMAL|SMALLINT|FLOAT|BINARY_(FLOAT|DOUBLE|INTEGER)|PLS_(FLOAT|DOUBLE|INTEGER)|ROWID|UROWID|VARARRAY|NATURAL|NATURALN|POSITIVE|POSITIVEN|SIGNTYPE|SIMPLE_(FLOAT|DOUBLE|INTEGER))\b</string>
+            <string>(?i)\b(VARRAY|DUAL|REAL|STRING|JSON|SYS_REFCURSOR|MSLABEL|INT|DEC|CHARACTER|BYTE|SYSDATE|TIMESTAMP(\s+WITH(\s+LOCAL)?\s+TIME\s+ZONE)?|INTERVAL\s+YEAR(?:\s*\(\s*\d+\s*\))?\s+TO\s+MONTH|INTERVAL\s+DAY(?:\s*\(\s*\d+\s*\))?\s+TO\s+SECOND(?:\s*\(\s*\d+\s*\))?|CHAR|VARCHAR|VARCHAR2|NCHAR|NVARCHAR2|BOOLEAN|DATE|XMLTYPE|BLOB|CLOB|NCLOB|BFILE|LONG|LONG\s+RAW|RAW|NUMBER|INTEGER|DECIMAL|SMALLINT|FLOAT|BINARY_(FLOAT|DOUBLE|INTEGER)|PLS_(FLOAT|DOUBLE|INTEGER)|ROWID|UROWID|VARARRAY|NATURAL|NATURALN|POSITIVE|POSITIVEN|SIGNTYPE|SIMPLE_(FLOAT|DOUBLE|INTEGER))(?![\w$#])</string>
             <key>name</key>
             <string>support.type.oracleplsql</string>
         </dict>
@@ -70,7 +64,7 @@
                 </dict>
             </dict>
             <key>match</key>
-            <string>(?i)((?:&lt;&lt;)(.\S+)(?:&gt;&gt;))|((?:end loop|goto)(.\w+))</string>
+            <string>(?i)(&lt;&lt;\s*([[:alpha:]][\w$#]*|"[^"]+")\s*&gt;&gt;)|\b(end\s+loop|goto)\s+([[:alpha:]][\w$#]*|"[^"]+")</string>
             <key>name</key>
             <string>keyword.operator.oracleplsql</string>
         </dict>
@@ -95,7 +89,7 @@
                 </dict>
             </dict>
             <key>match</key>
-            <string>(?i)\b(create\s+or\s+replace)\s+(trigger|procedure|function|package(\s+body)?)\s+(\w+)</string>
+            <string>(?i)\b(create(?:\s+or\s+replace)?)\s+(trigger|procedure|function|(?:package|type)(\s+body)?)\s+(?:(?:[[:alpha:]][\w$#]*|"[^"]+")\s*\.\s*)?([[:alpha:]][\w$#]*|"[^"]+")</string>
             <key>name</key>
             <string>meta.create.oracleplsql</string>
         </dict>
@@ -120,7 +114,7 @@
                 </dict>
             </dict>
             <key>match</key>
-            <string>(?i)\b(function|procedure|cursor|package(\s+body)?)\s+(\w+)</string>
+            <string>(?i)\b(function|procedure|cursor|package(\s+body)?)\s+(?:(?:[[:alpha:]][\w$#]*|"[^"]+")\s*\.\s*)?([[:alpha:]][\w$#]*|"[^"]+")</string>
             <key>name</key>
             <string>meta.package.oracleplsql</string>
         </dict>
@@ -145,17 +139,9 @@
                 </dict>
             </dict>
             <key>match</key>
-            <string>(?i)\b(create)\s+(table|sequence|unique\s+index|index)\s+(\w+)</string>
+            <string>(?i)\b(create)\s+(table|sequence|unique\s+index|index)\s+(?:(?:[[:alpha:]][\w$#]*|"[^"]+")\s*\.\s*)?([[:alpha:]][\w$#]*|"[^"]+")</string>
             <key>name</key>
             <string>meta.create.oracleplsql</string>
-        </dict>
-        <!-- OPERATORS -->
-        <dict>
-            <key>match</key>
-            <string>[._^%$*<>\)\(\\\/\|\[\];=:&+}{#!~@,-]</string>
-            <!--default><string>[!&lt;&gt;:]?=|&lt;&gt;|&lt;|&gt;|\+|(?&lt;!\.)\*|-|(?&lt;!^)/|\|\|</string><-->
-            <key>name</key>
-            <string>keyword.operator.oracleplsql</string>
         </dict>
         <!-- BOOLEAN -->
         <dict>
@@ -190,19 +176,43 @@
         </dict>
         <dict>
             <key>begin</key>
-            <string>(?i)q'(.{1})</string>
+            <string>(?i)\b(n?q)'\[</string>
             <key>end</key>
-            <string>'\1</string>
+            <string>\]'</string>
             <key>name</key>
-            <string>string.quoted.other.q.oracleplsql</string>
+            <string>string.quoted.other.${1:/downcase}.oracleplsql</string>
         </dict>
         <dict>
             <key>begin</key>
-            <string>(?i)nq'(.{1})</string>
+            <string>(?i)\b(n?q)'\{</string>
             <key>end</key>
-            <string>'\1</string>
+            <string>\}'</string>
             <key>name</key>
-            <string>string.quoted.other.nq.oracleplsql</string>
+            <string>string.quoted.other.${1:/downcase}.oracleplsql</string>
+        </dict>
+        <dict>
+            <key>begin</key>
+            <string>(?i)\b(n?q)'\(</string>
+            <key>end</key>
+            <string>\)'</string>
+            <key>name</key>
+            <string>string.quoted.other.${1:/downcase}.oracleplsql</string>
+        </dict>
+        <dict>
+            <key>begin</key>
+            <string>(?i)\b(n?q)'&lt;</string>
+            <key>end</key>
+            <string>&gt;'</string>
+            <key>name</key>
+            <string>string.quoted.other.${1:/downcase}.oracleplsql</string>
+        </dict>
+        <dict>
+            <key>begin</key>
+            <string>(?i)\b(n?q)'([^\s])</string>
+            <key>end</key>
+            <string>\2'</string>
+            <key>name</key>
+            <string>string.quoted.other.${1:/downcase}.oracleplsql</string>
         </dict>
         <!-- OTHERS -->
         <dict>
@@ -243,7 +253,7 @@
         </dict>
         <dict>
             <key>match</key>
-            <string>(?i)\b(if|elsif|else|end\s+if|loop|end\s+loop|for|each|when|then|while|case|end\s+case|continue|return|goto)\b</string>
+            <string>(?i)\b(if|elsif|else|end\s+if|loop|end\s+loop|forall|for|each|when|then|while|case|end\s+case|continue|return|goto)\b</string>
             <key>name</key>
             <string>keyword.control.oracleplsql</string>
         </dict>
@@ -256,7 +266,7 @@
         </dict>
         <dict>
             <key>match</key>
-            <string>(?i)\b(%(isopen|found|notfound|rowcount)|commit|rollback|sqlerrm|sqlcode)\b</string>
+            <string>(?i)(?:%(?:isopen|found|notfound|rowcount|bulk_rowcount|bulk_exceptions)|\b(?:commit|savepoint|rollback(?:\s+to(?:\s+savepoint)?)?|sqlerrm|sqlcode))(?![\w$#])</string>
             <key>name</key>
             <string>oracleplsql.support.function</string>
         </dict>
@@ -280,7 +290,7 @@
         </dict>
         <dict>
             <key>match</key>
-            <string>(?i)\b(bfilename|cardinality|coalesce|decode|empty_(blob|clob)|lag|lead|listagg|lnnvl|nanvl|nullif|nvl|nvl2|sys_(context|guid|typeid|connect_by_path|extract_utc)|uid|(current\s+)?user|userenv|cardinality|(bulk\s+)?collect|powermultiset(_by_cardinality)?|ora_hash|standard_hash|execute\s+immediate|alter\s+session)\b</string>
+            <string>(?i)\b(bfilename|cardinality|coalesce|decode|empty_(blob|clob)|lag|lead|listagg|lnnvl|nanvl|nullif|nvl|nvl2|sys_(context|guid|typeid|connect_by_path|extract_utc)|uid|(current\s+)?user|userenv|json_(?:arrayagg|array|objectagg|object|table|value|query|exists)|(bulk\s+)?collect|powermultiset(_by_cardinality)?|ora_hash|standard_hash|execute\s+immediate|alter\s+session)\b</string>
             <key>name</key>
             <string>entity.other.attribute-name.builtin.advanced.oracleplsql</string>
         </dict>
@@ -299,7 +309,7 @@
         </dict>
         <dict>
             <key>match</key>
-            <string>(?i)\b(\.(count|delete|exists|extend|first|last|limit|next|prior|trim|reverse))\b</string>
+            <string>(?i)\.(?:count|delete|exists|extend|first|last|limit|next|prior|trim)(?![\w$#])</string>
             <key>name</key>
             <string>support.function.builtin.collection.oracleplsql</string>
         </dict>
@@ -318,35 +328,35 @@
         </dict>
         <dict>
             <key>match</key>
-            <string>(?i)\b(pragma\s+(autonomous_transaction|serially_reusable|restrict_references|exception_init|inline))\b</string>
+            <string>(?i)\b(pragma\s+(autonomous_transaction|serially_reusable|restrict_references|exception_init|inline|udf))\b</string>
             <key>name</key>
             <string>keyword.other.pragma.oracleplsql</string>
         </dict>
         <dict>
             <key>match</key>
-            <string>(?i)\b(p(i|o|io)_[-a-z0-9_]+)\b</string>
+            <string>(?i)\bp(?:i|o|io)_[\w$#]+</string>
             <key>name</key>
             <string>variable.parameter.oracleplsql</string>
         </dict>
         <dict>
             <key>match</key>
-            <string>(?i)\b(l_[-a-z0-9_]+)\b</string>
+            <string>(?i)\bl_[\w$#]+</string>
             <key>name</key>
             <string>variable.other.oracleplsql</string>
         </dict>
         <dict>
             <key>match</key>
-            <string>(?i):\b(new|old)\b</string>
+            <string>(?i):(?:new|old)(?![\w$#])</string>
             <key>name</key>
             <string>variable.trigger.oracleplsql</string>
         </dict>
         <dict>
             <key>match</key>
-            <string>(?i)\b(connect\s+by\s+(nocycle\s+)?(prior|level)|connect_by_(root|icycle)|level|start\s+with|connect\s+by|within\s+group)\b</string>
+            <string>(?i)\b(connect\s+by\s+(nocycle\s+)?(prior|level)|connect_by_(root|iscycle)|level|start\s+with|connect\s+by|within\s+group)\b</string>
             <key>name</key>
             <string>keyword.hierarchical.sql.oracleplsql</string>
         </dict>
-          <dict>
+        <dict>
             <key>match</key>
             <string>(?i)\b(language|name|java|c)\b</string>
             <key>name</key>
@@ -359,8 +369,33 @@
             <string>variable.language.oracleplsql</string>
         </dict>
         <dict>
+            <key>captures</key>
+            <dict>
+                <key>1</key>
+                <dict>
+                    <key>name</key>
+                    <string>keyword.other.oracleplsql</string>
+                </dict>
+                <key>2</key>
+                <dict>
+                    <key>name</key>
+                    <string>entity.name.type.oracleplsql</string>
+                </dict>
+            </dict>
             <key>match</key>
-            <string>(?i)\b(create|minvalue|maxvalue|end|then|deterministic|exception|when|declare|begin|in|out|nocopy|is|as|exit|open|fetch|into|close|subtype|type|rowtype|default|exclusive|mode|lock|record|result_cache|constant|comment|\.(nextval|currval)|PASSING|COLUMNS)\b</string>
+            <string>(?i)\b(type)\s+"([^"]+)"</string>
+            <key>name</key>
+            <string>meta.type.oracleplsql</string>
+        </dict>
+        <dict>
+            <key>match</key>
+            <string>(?i)\.(?:nextval|currval)(?![\w$#])</string>
+            <key>name</key>
+            <string>keyword.other.oracleplsql</string>
+        </dict>
+        <dict>
+            <key>match</key>
+            <string>(?i)\b(create|minvalue|maxvalue|end|then|indices\s+of|values\s+of|pipelined|pipe\s+row|authid\s+(?:definer|current_user)|deterministic|exception|when|declare|begin|in|out|nocopy|is|as|exit|open|fetch|into|close|subtype|type|rowtype|default|exclusive|mode|lock|record|result_cache|constant|comment|PASSING|COLUMNS)\b</string>
             <key>name</key>
             <string>keyword.other.oracleplsql</string>
         </dict>
@@ -377,7 +412,7 @@
             <key>name</key>
             <string>keyword.other.ddl.oracleplsql</string>
         </dict>
-            <dict>
+        <dict>
             <key>match</key>
             <string>(?i)\b(with|select|from|where|order\s+(siblings\s+)?by|group\s+by|rollup|cube|((left|right|cross|natural|inner)\s+(outer\s+)?)?join|on|asc|desc|update|set|insert|into|values|delete|distinct|union|minus|intersect|having|limit|fetch|table|between|like|of|row|(range|rows)\s+between|nulls\s+first|nulls\s+last|before|after|all|any|exists|rownum|cursor|returning|over|partition\s+by|merge|using|matched|pivot|unpivot|match_recognize|measures|pattern|define|subset)\b</string>
             <key>name</key>
@@ -391,9 +426,9 @@
         </dict>
         <dict>
             <key>match</key>
-            <string>(?i)\b(OTHERS|ACCESS_INTO_NULL|CASE_NOT_FOUND|COLLECTION_IS_NULL|CURSOR_ALREADY_OPENED|cursor_already_open|DUP_VAL_ON_INDEX|INVALID_CURSOR|INVALID_NUMBER|LOGIN_DENIED|NO_DATA_FOUND|NO_DATA_NEEDED|NOT_LOGGED_ON|PROGRAM_ERROR|ROWTYPE_MISMATCH|SELF_IS_NULL|STORAGE_ERROR|SUBSCRIPT_BEYOND_COUNT|SUBSCRIPT_OUTSIDE_LIMIT|SYS_INVALID_ROWID|TIMEOUT_ON_RESOURCE|TOO_MANY_ROWS|VALUE_ERROR|ZERO_DIVIDE)\b</string>
+            <string>(?i)\b(OTHERS|ACCESS_INTO_NULL|CASE_NOT_FOUND|COLLECTION_IS_NULL|CURSOR_ALREADY_OPEN|DUP_VAL_ON_INDEX|INVALID_CURSOR|INVALID_NUMBER|LOGIN_DENIED|NO_DATA_FOUND|NO_DATA_NEEDED|NOT_LOGGED_ON|PROGRAM_ERROR|ROWTYPE_MISMATCH|SELF_IS_NULL|STORAGE_ERROR|SUBSCRIPT_BEYOND_COUNT|SUBSCRIPT_OUTSIDE_LIMIT|SYS_INVALID_ROWID|TIMEOUT_ON_RESOURCE|TOO_MANY_ROWS|VALUE_ERROR|ZERO_DIVIDE)\b</string>
             <key>name</key>
-            <string>invalid.illegal.exception.oraclesql</string>
+            <string>support.constant.exception.oracleplsql</string>
         </dict>
         <!-- DBMS -->
         <dict>
@@ -451,24 +486,12 @@
             <key>name</key>
             <string>comment.line.sqlplus-prompt.oracleplsql</string>
         </dict>
+        <!-- OPERATORS -->
         <dict>
-            <key>captures</key>
-            <dict>
-                <key>1</key>
-                <dict>
-                    <key>name</key>
-                    <string>keyword.other.oracleplsql</string>
-                </dict>
-                <key>2</key>
-                <dict>
-                    <key>name</key>
-                    <string>entity.name.type.oracleplsql</string>
-                </dict>
-            </dict>
             <key>match</key>
-            <string>(?i)\b(type)\s+"([^"]+)"</string>
+            <string>[._^%$*&lt;&gt;)(\\/|\[\];=:&amp;+}{#!~@,-]</string>
             <key>name</key>
-            <string>meta.type.oracleplsql</string>
+            <string>keyword.operator.oracleplsql</string>
         </dict>
         <dict>
             <key>patterns</key>
@@ -477,7 +500,7 @@
                     <key>name</key>
                     <string>variable.other.oracleplsql</string>
                     <key>match</key>
-                    <string>(?i)\b[a-zA-Z][a-zA-Z0-9$#_]*</string>
+                    <string>(?i)\b[[:alpha:]][\w$#]*</string>
                 </dict>
                 <dict>
                     <key>name</key>

@@ -158,7 +158,7 @@
         "body": [
             "exception",
             "  when no_data_found then",
-            "    $1;"
+            "    ${1:raise};"
         ],
         "description": "Exception handler: NO_DATA_FOUND"
     },
@@ -167,7 +167,7 @@
         "body": [
             "exception",
             "  when too_many_rows then",
-            "    $1;"
+            "    ${1:raise};"
         ],
         "description": "Exception handler: TOO_MANY_ROWS"
     },
@@ -176,7 +176,7 @@
         "body": [
             "exception",
             "  when ${1:others} then",
-            "    ${2:null};"
+            "    ${2:raise};"
         ],
         "description": "Exception handler: OTHERS"
     },
@@ -230,5 +230,134 @@
             " where ${2:condition}"
         ],
         "description": "delete"
+    },
+
+    "bulk": {
+        "prefix": "bulk",
+        "body": [
+            "select ${1:column}",
+            "  bulk collect into ${2:l_rows}",
+            "  from ${3:table_name}",
+            " where ${4:condition};"
+        ],
+        "description": "Select rows into a collection"
+    },
+    "forall": {
+        "prefix": "forall",
+        "body": [
+            "forall i in indices of ${1:l_rows}",
+            "  insert into ${2:table_name} values $1(i);"
+        ],
+        "description": "Insert collection elements using FORALL"
+    },
+    "eximm": {
+        "prefix": "eximm",
+        "body": [
+            "execute immediate ${1:l_sql} using ${2:l_value};"
+        ],
+        "description": "Execute dynamic SQL with a bind variable"
+    },
+    "pipelined": {
+        "prefix": "pipelined",
+        "body": [
+            "function ${1:name} return ${2:collection_type} pipelined",
+            "is",
+            "begin",
+            "  pipe row (${3:row_value});",
+            "  return;",
+            "end $1;"
+        ],
+        "description": "Pipelined table function"
+    },
+    "piperow": {
+        "prefix": "piperow",
+        "body": [
+            "pipe row (${1:row_value});"
+        ],
+        "description": "Emit a row from a pipelined function"
+    },
+    "authid": {
+        "prefix": "authid",
+        "body": [
+            "authid ${1|definer,current_user|}"
+        ],
+        "description": "Choose the PL/SQL rights model"
+    },
+    "savepoint": {
+        "prefix": "savepoint",
+        "body": [
+            "savepoint ${1:before_update};"
+        ],
+        "description": "Set a transaction savepoint"
+    },
+    "rollbackto": {
+        "prefix": "rollbackto",
+        "body": [
+            "rollback to ${1:before_update};"
+        ],
+        "description": "Roll back to a savepoint"
+    },
+    "udf": {
+        "prefix": "udf",
+        "body": [
+            "pragma udf;"
+        ],
+        "description": "Mark a function for SQL use"
+    },
+    "typebody": {
+        "prefix": "typebody",
+        "body": [
+            "create or replace type body ${1:type_name} as",
+            "  $0",
+            "end;"
+        ],
+        "description": "Object type body"
+    },
+    "merge": {
+        "prefix": "merge",
+        "body": [
+            "merge into ${1:target_table} t",
+            "using ${2:source_table} s",
+            "   on (t.${3:id} = s.$3)",
+            "when matched then",
+            "  update set t.${4:column_name} = s.$4",
+            "when not matched then",
+            "  insert ($3, $4) values (s.$3, s.$4);"
+        ],
+        "description": "Merge rows by key"
+    },
+    "withfn": {
+        "prefix": "withfn",
+        "body": [
+            "with function ${1:f}(${2:p_value} in ${3:number}) return ${4:number}",
+            "is",
+            "begin",
+            "  return ${5:$2};",
+            "end;",
+            "select $1(${6:1}) from dual;"
+        ],
+        "description": "Query with a local PL/SQL function"
+    },
+    "jtable": {
+        "prefix": "jtable",
+        "body": [
+            "json_table(${1:json_doc}, '\\$[*]'",
+            "  columns (${2:id} ${3:number} path '\\$.$2'))"
+        ],
+        "description": "Project JSON array elements into rows"
+    },
+    "jobject": {
+        "prefix": "jobject",
+        "body": [
+            "json_object('${1:key}' value ${2:expression})"
+        ],
+        "description": "Build a JSON object"
+    },
+    "jarrayagg": {
+        "prefix": "jarrayagg",
+        "body": [
+            "json_arrayagg(${1:expression} order by ${2:id})"
+        ],
+        "description": "Aggregate rows into a JSON array"
     }
 }

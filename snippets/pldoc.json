@@ -1,47 +1,18 @@
 {
-    /*
-        This is the default definition for your function or procedure.
-        You can create your own file and specify his location with the setting "plsql-language.pldoc.path"
-        (don't modify this file, it'll be overwritten with the update of the extension !)
-        The definition is like snippets with some specific variables:
-            ${PLDOC_TYPE}: function or procedure
-            ${PLDOC_OBJECT}: name of function or procedure
-            ${PLDOC_PARAM}: name of parameter
-            ${PLDOC_PARAM_TYPE}: type of parameter
-            ${PLDOC_AUTHOR}: author (see setting)
-            ${PLDOC_DATE}: current date
-            ${PLDOC_DATE|dd/mm/yyyy}: current date with format according to https://www.npmjs.com/package/dateformat
-    */
-	"pldoc": {
-        "prefix": "__doc", // '__' for first position in snippet list
-		"body": [
-            "/**",
-            " * Description: ${0:Description}",
-            " *",
-            " * Author: ${PLDOC_AUTHOR}",
-            " * Created: ${PLDOC_DATE}",
-            " *",
-			" * Param: ${PLDOC_PARAM} ${1:Description}",
-            " * Return: ${2:Description}",
-            " */"
-		],
-		"description": "Documentation for your function or procedure"
-	}
-
-    /*
-      You can also define custom snippet (warning only in pldoc.json, not in regular snippet plsql.json)
-      The available variables are
-            ${PLDOC_AUTHOR}: author (see setting)
-            ${PLDOC_DATE}: current date
-            ${PLDOC_DATE|dd/mm/yyyy}: current date with format according to https://www.npmjs.com/package/dateformat
-    */
-    /*
-    "pllastUpdate": {
-        "prefix": "__last",
+    "pldoc": {
+        "prefix": "__doc",
         "body": [
-            "${PLDOC_AUTHOR} ${PLDOC_DATE}"
+            "/**",
+            " * Description: ${1:Description}",
+            " *",
+            " * Author: ${2:Author}",
+            " * Created: ${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}",
+            " *",
+            " * Param: ${3:parameter} ${4:Description}",
+            " * ${5:Return: ${6:Description}}",
+            " */",
+            "$0"
         ],
-        "description": "Author and date"
+        "description": "Document a function or procedure"
     }
-    */
 }
